@@ -67,8 +67,22 @@ export default async function HomePage() {
         </div>
       </section>
 
+      {/* Sản phẩm khuyến mãi: dải nền nhạt nối liền với dải "Vì sao chọn" bên dưới */}
+      {highlights.length > 0 && (
+        <section className="mt-14 bg-slate-50 py-14">
+          <div className="mx-auto max-w-7xl px-4">
+            <SectionTitle title="Sản phẩm khuyến mãi" href="/products?sale=1" />
+            <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+              {highlights.map((p) => (
+                <ProductCard key={p.id} product={p} />
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
       {/* Vì sao chọn */}
-      <section className="mt-14 bg-gradient-to-br from-navy via-brand-dark to-brand py-14 text-white">
+      <section className={`${highlights.length > 0 ? "" : "mt-14 "}bg-gradient-to-br from-navy via-brand-dark to-brand py-14 text-white`}>
         <div className="mx-auto max-w-7xl px-4">
           <SectionTitle title="Vì sao chọn LeMan?" light />
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -108,18 +122,6 @@ export default async function HomePage() {
               </span>
             </Link>
           ))}
-        </div>
-      </section>
-
-      {/* Sản phẩm nổi bật */}
-      <section className="mt-14 bg-slate-50 py-14">
-        <div className="mx-auto max-w-7xl px-4">
-          <SectionTitle title="Sản phẩm khuyến mãi" href="/products?sort=price-asc" />
-          <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-            {highlights.map((p) => (
-              <ProductCard key={p.id} product={p} />
-            ))}
-          </div>
         </div>
       </section>
 
