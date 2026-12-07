@@ -1,3 +1,4 @@
+import FloatingContact from "@/components/FloatingContact";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import { CartProvider } from "@/context/CartContext";
@@ -16,6 +17,7 @@ export default async function ShopLayout({ children }: { children: React.ReactNo
         <Header contact={contact} categories={categories} />
         <main className="flex-1">{children}</main>
         <Footer contact={contact} categories={categories} />
+        <FloatingContact contact={contact} />
       </div>
     </CartProvider>
   );

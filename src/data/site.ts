@@ -4,14 +4,20 @@ export type ContactInfo = { hotline: string; email: string; address: string };
 
 /** Giá trị mặc định; admin sửa trong /admin/settings (lưu ở D1, đọc qua getContactInfo). */
 export const DEFAULT_CONTACT: ContactInfo = {
-  hotline: "1900 0000",
-  email: "lienhe@smartelectronic.vn",
-  address: "Số 1 Đường Ánh Sáng, Quận Cầu Giấy, Hà Nội",
+  hotline: "0972365683",
+  email: "leman.support@gmail.com",
+  address: "Số 12A Sơn Đông, Đoài Phương, Hà Nội",
 };
 
 /** Liên kết tel: từ số hotline hiển thị (bỏ dấu cách, chấm, gạch, ngoặc). */
 export function telHref(hotline: string): string {
   return `tel:${hotline.replace(/[^\d+]/g, "")}`;
+}
+
+/** Liên kết chat Zalo từ số hotline (Zalo cần dạng 0xxxxxxxxx, đổi +84/84 về 0). */
+export function zaloHref(hotline: string): string {
+  const digits = hotline.replace(/\D/g, "").replace(/^84(?=\d{9}$)/, "0");
+  return `https://zalo.me/${digits}`;
 }
 
 export const SOLUTIONS = [
@@ -33,11 +39,11 @@ export const REASONS = [
   { icon: "🏭", title: "Sản xuất hiện đại", desc: "Dây chuyền tự động, kiểm soát chất lượng từng sản phẩm." },
   { icon: "🔗", title: "Hệ sinh thái đồng bộ", desc: "Từ bóng đèn đến giải pháp thông minh trên một nền tảng." },
   { icon: "🛡️", title: "Bảo hành chính hãng", desc: "Đổi mới 1-1 trong thời gian bảo hành, hỗ trợ tận nơi." },
-  { icon: "🚚", title: "Giao hàng toàn quốc", desc: "Mạng lưới đại lý và kho hàng phủ khắp 63 tỉnh thành." },
+  { icon: "🚚", title: "Giao hàng toàn quốc", desc: "Mạng lưới đại lý và kho hàng phủ khắp 34 tỉnh thành." },
 ];
 
 export const STATS = [
-  { value: "63", label: "Tỉnh thành phủ sóng" },
+  { value: "34", label: "Tỉnh thành phủ sóng" },
   { value: "500+", label: "Sản phẩm" },
   { value: "2.000+", label: "Đại lý & điểm bán" },
   { value: "24/7", label: "Hỗ trợ khách hàng" },
