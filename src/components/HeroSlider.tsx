@@ -25,7 +25,7 @@ const SLIDES: Slide[] = [
     href: "/products?category=bulb",
     cta: "Xem bóng đèn LED",
     bg: "from-brand-dark via-brand to-sky-400",
-    image: { src: "/banners/leman-led-bulb.jpg", alt: "Bóng đèn LED Bulb LeMan tiết kiệm điện, bảo hành 2 năm" },
+    image: { src: "/banners/leman-bulb-40w.jpg", alt: "Bóng đèn LED bulb trụ LeMan 40W, ánh sáng trắng 6500K" },
     highlights: ["Tiết kiệm điện", "Ánh sáng tự nhiên", "Bảo hành 2 năm"],
   },
   {
@@ -35,7 +35,7 @@ const SLIDES: Slide[] = [
     href: "/products?category=downlight",
     cta: "Xem đèn âm trần",
     bg: "from-navy via-brand-dark to-brand",
-    image: { src: "/banners/leman-led-downlight.jpg", alt: "Đèn LED âm trần LeMan 8W viền vàng, tuổi thọ 30.000 giờ" },
+    image: { src: "/banners/leman-downlight-8w-3cd.jpg", alt: "Đèn LED âm trần LeMan 8W 3 chế độ màu, viền vàng" },
     highlights: ["Tuổi thọ 30.000 giờ", "Dịu mắt", "Chính hãng"],
   },
   {
@@ -45,6 +45,7 @@ const SLIDES: Slide[] = [
     href: "/products",
     cta: "Mua sắm ngay",
     bg: "from-brand to-sky-500",
+    image: { src: "/banners/leman-bulb-hand.jpg", alt: "Bóng đèn LED bulb LeMan chính hãng cầm trên tay" },
     highlights: ["Bảo hành 2 năm", "Free ship toàn quốc", "Sản phẩm chính hãng"],
   },
 ];
@@ -140,7 +141,7 @@ export default function HeroSlider() {
                     src={s.image.src}
                     alt={s.image.alt}
                     loading={i === 0 ? "eager" : "lazy"}
-                    className="h-auto w-full rounded-3xl shadow-2xl ring-4 ring-white/40"
+                    className="aspect-square w-full rounded-3xl bg-white object-contain shadow-2xl ring-4 ring-white/40"
                   />
                 ) : (
                   <div className="aspect-square w-full rounded-full bg-white/10 p-6 ring-8 ring-white/10">
